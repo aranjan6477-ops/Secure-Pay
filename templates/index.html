@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePay | Fraud Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-icon">S</span><div><b>SecurePay</b><small>Intelligent transaction monitoring</small></div></div><span class="status"><i></i> ML engine online</span></header>
+<main class="container">
+  <section class="hero"><div><p class="eyebrow">MACHINE LEARNING • PCA • FLASK</p><h1>Credit Card Fraud<br><em>Detection System</em></h1><p class="intro">Analyze transaction patterns and identify potentially fraudulent activity using dimensionality reduction and classification.</p><div class="hero-tags"><span>Principal Component Analysis</span><span>Logistic Regression</span><span>Risk scoring</span></div></div><div class="hero-art"><div class="orbit"></div><div class="shield">✓</div><div class="art-caption">SECURE<br>TRANSACTIONS</div></div></section>
+  <div class="notice"><b>Demo mode:</b> The app starts with a synthetic demonstration model. Upload a correctly formatted, anonymized dataset to train it on real data. Demo predictions are not evidence of real-world fraud detection performance.</div>
+
+  <section class="grid">
+    <div class="card form-card">
+      <div class="section-head"><div><p class="eyebrow">01 / ANALYZE</p><h2>Check a transaction</h2></div><span class="number">01</span></div>
+      <p class="muted">Enter transaction amount and time. Optional anonymized PCA features default to zero.</p>
+      <form id="predictForm">
+        <div class="two-col">
+          <label>Transaction amount<input type="number" step="any" min="0" id="Amount" value="2500" required></label>
+          <label>Time value (seconds)<input type="number" step="any" id="Time" value="12000"></label>
+        </div>
+        <details><summary>Advanced features (V1–V28)</summary><div class="feature-grid" id="featureGrid"></div></details>
+        <button class="primary" type="submit">Analyze transaction <span>→</span></button>
+      </form>
+      <div id="result" class="result hidden"></div>
+    </div>
+    <div class="card side-card">
+      <p class="eyebrow">02 / MODEL OVERVIEW</p><h2>How it works</h2>
+      <div class="steps"><div><b>1</b><span><strong>Preprocess</strong><small>Clean and standardize features</small></span></div><div><b>2</b><span><strong>Reduce dimensions</strong><small>PCA retains 95% of variance</small></span></div><div><b>3</b><span><strong>Classify</strong><small>Logistic Regression predicts a class</small></span></div><div><b>4</b><span><strong>Display result</strong><small>Show label and estimated score</small></span></div></div>
+      <div class="model-pill"><span>ACTIVE MODEL</span><b>StandardScaler → PCA → Logistic Regression</b></div>
+    </div>
+  </section>
+
+  <section class="grid lower">
+    <div class="card">
+      <div class="section-head"><div><p class="eyebrow">03 / TRAINING</p><h2>Train with your dataset</h2></div><span class="number">02</span></div>
+      <p class="muted">Upload a labeled CSV containing <code>Time, V1…V28, Amount, Class</code>. Class must be 0 (genuine) or 1 (fraud).</p>
+      <form id="trainForm"><label class="file-label">Choose transaction CSV<input type="file" name="dataset" accept=".csv" required></label><button class="secondary" type="submit">Train & evaluate model</button></form>
+      <div id="trainResult" class="small-result"></div>
+    </div>
+    <div class="card">
+      <div class="section-head"><div><p class="eyebrow">04 / RECENT ACTIVITY</p><h2>Prediction history</h2></div><span class="number">03</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Amount</th><th>Result</th></tr></thead><tbody id="history"><tr><td colspan="3">No predictions yet.</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <footer>Academic minor project demonstration • Not for live banking or payment decisions</footer>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
